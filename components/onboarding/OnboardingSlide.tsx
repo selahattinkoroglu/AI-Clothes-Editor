@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image, Dimensions, ImageBackground } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 const { width, height } = Dimensions.get('window');
 
@@ -8,6 +9,7 @@ interface OnboardingSlideProps {
   description: string;
   image?: any;
   emoji?: string;
+  iconName?: keyof typeof Ionicons.glyphMap;
 }
 
 export const OnboardingSlide: React.FC<OnboardingSlideProps> = ({
@@ -15,6 +17,7 @@ export const OnboardingSlide: React.FC<OnboardingSlideProps> = ({
   description,
   image,
   emoji,
+  iconName,
 }) => {
   return (
     <ImageBackground
@@ -25,8 +28,10 @@ export const OnboardingSlide: React.FC<OnboardingSlideProps> = ({
       <View style={styles.iconCircle}>
         {image ? (
           <Image source={image} style={styles.image} resizeMode="contain" />
+        ) : iconName ? (
+          <Ionicons name={iconName} size={64} color="#4A4A4A" />
         ) : (
-          <Text style={styles.emoji}>{emoji || '📸'}</Text>
+          <Ionicons name="camera" size={64} color="#4A4A4A" />
         )}
       </View>
       <View style={styles.textContainer}>

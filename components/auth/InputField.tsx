@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   TextInputProps,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Colors } from '@/constants/colors';
 
@@ -57,9 +58,11 @@ export const InputField: React.FC<InputFieldProps> = ({
             style={styles.eyeIcon}
             onPress={() => setIsPasswordVisible(!isPasswordVisible)}
           >
-            <Text style={[styles.eyeText, { color: theme.text.secondary }]}>
-              {isPasswordVisible ? '👁️' : '👁️‍🗨️'}
-            </Text>
+            <Ionicons 
+              name={isPasswordVisible ? 'eye' : 'eye-off'} 
+              size={20} 
+              color={theme.text.secondary} 
+            />
           </TouchableOpacity>
         )}
       </View>
@@ -99,9 +102,7 @@ const styles = StyleSheet.create({
     top: 0,
     bottom: 0,
     justifyContent: 'center',
-  },
-  eyeText: {
-    fontSize: 20,
+    alignItems: 'center',
   },
   errorText: {
     fontSize: 12,

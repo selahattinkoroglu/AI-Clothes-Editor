@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -9,16 +9,53 @@ import {
   ImageBackground,
   Alert,
   Platform,
+  ActivityIndicator,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { BlurView } from 'expo-blur';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '@/contexts/AuthContext';
+import { useUserStats } from '@/hooks/useUserStats';
+import { getProfileMenuItems } from '@/services/api/profileService';
+import { ProfileMenuItemData } from '@/services/mockData/profiles';
 
 export default function ProfileScreen() {
   const router = useRouter();
   const { user, logOut } = useAuth();
+  const { stats, loading: statsLoading } = useUserStats();
+  const [menuItems, setMenuItems] = useState<ProfileMenuItemData[]>([]);
+  const [menuLoading, setMenuLoading] = useState(true);
+
+  // Extract display name from email if name is not provided
+  const getDisplayName = () => {
+    if (user?.name) return user.name;
+    if (user?.email) {
+      const emailName = user.email.split('@')[0];
+      return emailName
+        .split(/[._-]/)
+        .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(' ');
+    }
+    return 'User';
+  };
+
+  // Fetch menu items from service
+  useEffect(() => {
+    const fetchMenuItems = async () => {
+      try {
+        setMenuLoading(true);
+        const items = await getProfileMenuItems();
+        setMenuItems(items);
+      } catch (error) {
+        console.error('Error fetching menu items:', error);
+      } finally {
+        setMenuLoading(false);
+      }
+    };
+
+    fetchMenuItems();
+  }, []);
 
   const handleLogout = () => {
     Alert.alert(
@@ -37,29 +74,25 @@ export default function ProfileScreen() {
     );
   };
 
-  const menuItems = [
-    {
-      icon: 'settings-outline',
-      title: 'Account Settings',
-      onPress: () => Alert.alert('Coming Soon', 'Account Settings'),
-    },
-    {
-      icon: 'color-palette-outline',
-      title: 'Style Preferences',
-      onPress: () => Alert.alert('Coming Soon', 'Style Preferences'),
-    },
-    {
-      icon: 'heart-outline',
-      title: 'My Saved Outfits',
-      onPress: () => Alert.alert('Coming Soon', 'My Saved Outfits'),
-    },
-    {
-      icon: 'log-out-outline',
-      title: 'Log Out',
-      onPress: handleLogout,
-      isDestructive: true,
-    },
-  ];
+  // Map menu item actions to handlers
+  const handleMenuAction = (action: string) => {
+    switch (action) {
+      case 'settings':
+        Alert.alert('Coming Soon', 'Account Settings');
+        break;
+      case 'preferences':
+        Alert.alert('Coming Soon', 'Style Preferences');
+        break;
+      case 'saved':
+        Alert.alert('Coming Soon', 'My Saved Outfits');
+        break;
+      case 'logout':
+        handleLogout();
+        break;
+      default:
+        break;
+    }
+  };
 
   return (
     <ImageBackground
@@ -67,6 +100,17 @@ export default function ProfileScreen() {
       style={styles.container}
       resizeMode="cover"
     >
+      {/* Header with Back Button */}
+      <View style={styles.header}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => router.back()}
+          activeOpacity={0.7}
+        >
+          <Ionicons name="chevron-back" size={24} color="#fff" />
+        </TouchableOpacity>
+      </View>
+
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -84,62 +128,92 @@ export default function ProfileScreen() {
           </LinearGradient>
 
           {/* User Info */}
-          <Text style={styles.userName}>{user?.name || 'Sarah Johnson'}</Text>
-          <Text style={styles.userEmail}>{user?.email || 'sarah.johnson@email.com'}</Text>
+          <Text style={styles.userName}>{getDisplayName()}</Text>
+          <Text style={styles.userEmail}>{user?.email || 'No email provided'}</Text>
 
           {/* Stats */}
           <View style={styles.statsContainer}>
             <View style={styles.statItem}>
-              <Text style={styles.statValue}>34</Text>
+              {statsLoading ? (
+                <ActivityIndicator size="small" color="#9B6FB9" />
+              ) : (
+                <Text style={styles.statValue}>{stats?.posts || 0}</Text>
+              )}
               <Text style={styles.statLabel}>Posts</Text>
             </View>
             <View style={styles.statDivider} />
             <View style={styles.statItem}>
-              <Text style={styles.statValue}>48</Text>
+              {statsLoading ? (
+                <ActivityIndicator size="small" color="#9B6FB9" />
+              ) : (
+                <Text style={styles.statValue}>{stats?.pins || 0}</Text>
+              )}
               <Text style={styles.statLabel}>Pins</Text>
             </View>
             <View style={styles.statDivider} />
             <View style={styles.statItem}>
-              <Text style={styles.statValue}>156</Text>
+              {statsLoading ? (
+                <ActivityIndicator size="small" color="#9B6FB9" />
+              ) : (
+                <Text style={styles.statValue}>{stats?.points || 0}</Text>
+              )}
               <Text style={styles.statLabel}>Points</Text>
             </View>
           </View>
         </View>
 
+        {/* Placeholder: Achievements & Badges */}
+        {/* TODO: Add gamification - style points, badges, achievement showcase */}
+
+        {/* Placeholder: Activity Timeline */}
+        {/* TODO: Add recent activity feed - outfits tried, saved, shared */}
+
         {/* Menu Items */}
         <View style={styles.menuContainer}>
-          {menuItems.map((item, index) => (
-            <TouchableOpacity
-              key={index}
-              style={styles.menuItem}
-              onPress={item.onPress}
-              activeOpacity={0.7}
-            >
-              <View style={styles.menuItemLeft}>
-                <View style={styles.menuIconCircle}>
-                  <Ionicons
-                    name={item.icon as any}
-                    size={22}
-                    color={item.isDestructive ? '#FF6B6B' : '#9B6FB9'}
-                  />
+          {menuLoading ? (
+            <View style={styles.loadingContainer}>
+              <ActivityIndicator size="large" color="#9B6FB9" />
+            </View>
+          ) : (
+            menuItems.map((item, index) => (
+              <TouchableOpacity
+                key={index}
+                style={styles.menuItem}
+                onPress={() => handleMenuAction(item.action)}
+                activeOpacity={0.7}
+              >
+                <View style={styles.menuItemLeft}>
+                  <View style={styles.menuIconCircle}>
+                    <Ionicons
+                      name={item.icon as any}
+                      size={22}
+                      color={item.isDestructive ? '#FF6B6B' : '#9B6FB9'}
+                    />
+                  </View>
+                  <Text
+                    style={[
+                      styles.menuItemText,
+                      item.isDestructive && styles.menuItemTextDestructive,
+                    ]}
+                  >
+                    {item.title}
+                  </Text>
                 </View>
-                <Text
-                  style={[
-                    styles.menuItemText,
-                    item.isDestructive && styles.menuItemTextDestructive,
-                  ]}
-                >
-                  {item.title}
-                </Text>
-              </View>
-              <Ionicons
-                name="chevron-forward"
-                size={20}
-                color={item.isDestructive ? '#FF6B6B' : '#9B6FB9'}
-              />
-            </TouchableOpacity>
-          ))}
+                <Ionicons
+                  name="chevron-forward"
+                  size={20}
+                  color={item.isDestructive ? '#FF6B6B' : '#9B6FB9'}
+                />
+              </TouchableOpacity>
+            ))
+          )}
         </View>
+
+        {/* Placeholder: Style Preferences */}
+        {/* TODO: Add visual style preference selector (colors, patterns, occasions) */}
+
+        {/* Placeholder: Social Features */}
+        {/* TODO: Add following/followers, share profile, style inspiration board */}
       </ScrollView>
 
       {/* Bottom Navigation */}
@@ -155,14 +229,20 @@ export default function ProfileScreen() {
             <Text style={styles.navText}>Home</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem}>
+          <TouchableOpacity
+            style={styles.navItem}
+            onPress={() => router.push('/(main)/explore')}
+          >
             <View style={styles.navIconCircle}>
               <Ionicons name="search" size={22} color="#FFFFFF" />
             </View>
             <Text style={styles.navText}>Explore</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem}>
+          <TouchableOpacity
+            style={styles.navItem}
+            onPress={() => router.push('/(main)/saved')}
+          >
             <View style={styles.navIconCircle}>
               <Ionicons name="heart" size={22} color="#FFFFFF" />
             </View>
@@ -185,9 +265,27 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  header: {
+    paddingHorizontal: 24,
+    paddingTop: 60,
+    paddingBottom: 10,
+  },
+  backButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.3)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 2,
+  },
   scrollContent: {
     flexGrow: 1,
-    paddingTop: 60,
+    paddingTop: 0,
     paddingHorizontal: 24,
     paddingBottom: 100,
   },
@@ -251,6 +349,11 @@ const styles = StyleSheet.create({
   },
   menuContainer: {
     gap: 12,
+  },
+  loadingContainer: {
+    padding: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   menuItem: {
     backgroundColor: '#FFFFFF',

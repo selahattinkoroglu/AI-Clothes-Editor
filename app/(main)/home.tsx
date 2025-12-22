@@ -92,6 +92,9 @@ export default function HomeScreen() {
           <Text style={styles.appTitle}>Prepare for a touch of brilliance!</Text>
         </View>
 
+        {/* Placeholder: Recent Activity Section */}
+        {/* TODO: Add recent outfit tries, saved items, and quick actions */}
+
         {/* Action Cards */}
         <View style={styles.cardsContainer}>
           {/* Try With Your Photo Card */}
@@ -103,7 +106,7 @@ export default function HomeScreen() {
             onPress={handleTryWithPhoto}
           >
             <View style={[styles.iconCircle, styles.purpleCircle]}>
-              <Text style={styles.cardIcon}>📸</Text>
+              <Ionicons name="camera" size={36} color="#FFFFFF" />
             </View>
             <Text style={styles.cardTitle}>Try With Your Photo</Text>
             <Text style={styles.cardSubtitle}>
@@ -120,7 +123,7 @@ export default function HomeScreen() {
             onPress={handleTryWithPartner}
           >
             <View style={[styles.iconCircle, styles.blueCircle]}>
-              <Text style={styles.cardIcon}>👥</Text>
+              <Ionicons name="people" size={36} color="#FFFFFF" />
             </View>
             <Text style={styles.cardTitle}>Try With Your Partner</Text>
             <Text style={styles.cardSubtitle}>
@@ -128,6 +131,12 @@ export default function HomeScreen() {
             </Text>
           </Pressable>
         </View>
+
+        {/* Placeholder: Quick Stats Section */}
+        {/* TODO: Add user statistics - outfits tried, saved, shared */}
+
+        {/* Placeholder: Recommended Styles Section */}
+        {/* TODO: AI-powered style recommendations based on user preferences */}
       </ScrollView>
 
       {/* Bottom Navigation */}
@@ -135,19 +144,25 @@ export default function HomeScreen() {
         <View style={styles.navContent}>
           <TouchableOpacity style={styles.navItem}>
             <View style={[styles.navIconCircle, styles.navIconCircleActive]}>
-              <Ionicons name="home" size={22} color="#FFFFFF" />
+              <Ionicons name="home" size={22} color="#ffffffff" />
             </View>
             <Text style={[styles.navText, styles.navTextActive]}>Home</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem}>
+          <TouchableOpacity
+            style={styles.navItem}
+            onPress={() => router.push('/(main)/explore')}
+          >
             <View style={styles.navIconCircle}>
               <Ionicons name="search" size={22} color="#FFFFFF" />
             </View>
             <Text style={styles.navText}>Explore</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem}>
+          <TouchableOpacity
+            style={styles.navItem}
+            onPress={() => router.push('/(main)/saved')}
+          >
             <View style={styles.navIconCircle}>
               <Ionicons name="heart" size={22} color="#FFFFFF" />
             </View>
@@ -231,9 +246,6 @@ const styles = StyleSheet.create({
   },
   blueCircle: {
     backgroundColor: '#6FB9D9',
-  },
-  cardIcon: {
-    fontSize: 36,
   },
   cardTitle: {
     fontSize: 20,

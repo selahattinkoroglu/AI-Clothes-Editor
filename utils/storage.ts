@@ -11,6 +11,7 @@ export const STORAGE_KEYS = {
 export interface UserData {
   email: string;
   password: string; // In production, this would never be stored!
+  name?: string; // Optional: User's display name
   createdAt: string;
 }
 

@@ -24,19 +24,19 @@ const slides = [
     id: '1',
     title: '1. Upload Your Photo',
     description: 'Start by selecting your clearest mirror selfie for a perfect fit.',
-    emoji: '📸',
+    iconName: 'camera',
   },
   {
     id: '2',
     title: '2. See Your Combination',
     description: 'Try on thousands of items and styles in seconds with AI.',
-    emoji: '👕',
+    iconName: 'shirt',
   },
   {
     id: '3',
     title: '3. Get Your Score & Context',
     description: 'Let AI score your combo and discover the perfect occasion for your look.',
-    emoji: '⭐',
+    iconName: 'star',
   },
 ];
 
