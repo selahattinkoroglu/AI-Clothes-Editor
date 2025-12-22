@@ -11,6 +11,15 @@ export interface UserStats {
   points: number;
 }
 
+export interface UserSettings {
+  displayName: string;
+  email: string;
+  bio: string;
+  allowPushNotifications: boolean;
+  isPublicProfile: boolean;
+  language: string;
+}
+
 export interface ProfileMenuItem {
   icon: string;
   title: string;

@@ -8,8 +8,8 @@
  */
 
 import { mockDelay } from '../utils/mockDelay';
-import { UserStats, ApiResponse } from '../types';
-import { MOCK_USER_STATS, MOCK_PROFILE_MENU_ITEMS, ProfileMenuItemData } from '../mockData/profiles';
+import { UserStats, UserSettings, ApiResponse } from '../types';
+import { MOCK_USER_STATS, MOCK_USER_SETTINGS, MOCK_PROFILE_MENU_ITEMS, ProfileMenuItemData } from '../mockData/profiles';
 
 /**
  * Fetches user statistics (posts, pins, points)
@@ -69,5 +69,48 @@ export const updateUserStats = async (stats: Partial<UserStats>): Promise<ApiRes
     data: { ...MOCK_USER_STATS, ...stats },
     success: true,
     message: 'Stats updated successfully',
+  };
+};
+
+/**
+ * Fetches user settings
+ * @returns Promise<UserSettings> User settings object
+ *
+ * @example
+ * const settings = await getUserSettings();
+ * console.log(settings.displayName); // "Selahattin"
+ */
+export const getUserSettings = async (): Promise<UserSettings> => {
+  await mockDelay(150, 300); // Simulate network latency
+
+  // TODO: Replace with real API call when backend is ready
+  // const response = await fetch('/api/user/settings');
+  // return response.json();
+
+  return MOCK_USER_SETTINGS;
+};
+
+/**
+ * Updates user settings
+ * @param settings Partial user settings to update
+ * @returns Promise<ApiResponse<UserSettings>>
+ *
+ * @example
+ * const result = await updateUserSettings({ displayName: 'New Name' });
+ */
+export const updateUserSettings = async (settings: Partial<UserSettings>): Promise<ApiResponse<UserSettings>> => {
+  await mockDelay(300, 500); // Simulate network latency
+
+  // TODO: Replace with real API call when backend is ready
+  // const response = await fetch('/api/user/settings', {
+  //   method: 'PATCH',
+  //   body: JSON.stringify(settings),
+  // });
+  // return response.json();
+
+  return {
+    data: { ...MOCK_USER_SETTINGS, ...settings },
+    success: true,
+    message: 'Settings updated successfully',
   };
 };

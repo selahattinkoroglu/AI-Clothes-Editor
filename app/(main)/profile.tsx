@@ -78,13 +78,13 @@ export default function ProfileScreen() {
   const handleMenuAction = (action: string) => {
     switch (action) {
       case 'settings':
-        Alert.alert('Coming Soon', 'Account Settings');
+        router.push('/(main)/settings' as any);
         break;
       case 'preferences':
         Alert.alert('Coming Soon', 'Style Preferences');
         break;
       case 'saved':
-        Alert.alert('Coming Soon', 'My Saved Outfits');
+        router.push('/(main)/saved' as any);
         break;
       case 'logout':
         handleLogout();
@@ -221,7 +221,7 @@ export default function ProfileScreen() {
         <View style={styles.navContent}>
           <TouchableOpacity
             style={styles.navItem}
-            onPress={() => router.push('/(main)/home')}
+            onPress={() => router.push('/(main)/home' as any)}
           >
             <View style={styles.navIconCircle}>
               <Ionicons name="home" size={22} color="#FFFFFF" />
@@ -231,7 +231,7 @@ export default function ProfileScreen() {
 
           <TouchableOpacity
             style={styles.navItem}
-            onPress={() => router.push('/(main)/explore')}
+            onPress={() => router.push('/(main)/explore' as any)}
           >
             <View style={styles.navIconCircle}>
               <Ionicons name="search" size={22} color="#FFFFFF" />
@@ -241,7 +241,7 @@ export default function ProfileScreen() {
 
           <TouchableOpacity
             style={styles.navItem}
-            onPress={() => router.push('/(main)/saved')}
+            onPress={() => router.push('/(main)/saved' as any)}
           >
             <View style={styles.navIconCircle}>
               <Ionicons name="heart" size={22} color="#FFFFFF" />
